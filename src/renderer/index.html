@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>Desk Widget</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="titlebar">
+      <div class="clock">
+        <div id="time" class="time">--:--</div>
+        <div id="date" class="date"></div>
+      </div>
+      <div class="title-actions">
+        <button id="pinBtn" class="icon-btn" title="Keep on top">📌</button>
+        <button id="hideBtn" class="icon-btn" title="Hide to tray (Ctrl+Alt+W)">✕</button>
+      </div>
+    </header>
+
+    <div id="alerts" class="alerts"></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="tasks" role="tab">Tasks <span id="taskCount" class="badge"></span></button>
+      <button class="tab" data-tab="calendar" role="tab">Calendar</button>
+      <button class="tab" data-tab="notes" role="tab">Notes</button>
+    </nav>
+
+    <!-- TASKS -->
+    <section id="tasks" class="panel active">
+      <form id="taskForm" class="add-form">
+        <div class="add-row">
+          <input id="taskText" type="text" placeholder="Add a task…" maxlength="200" autocomplete="off">
+          <button type="submit" class="primary">+</button>
+        </div>
+        <div class="add-row options">
+          <input id="taskDue" type="date" title="Due date (optional)">
+          <input id="taskTime" type="time" title="Due time (optional)">
+          <select id="taskRemind" class="remind-select" title="Reminder (needs a due date)"></select>
+        </div>
+      </form>
+      <div class="filters">
+        <button class="chip active" data-filter="active">To do</button>
+        <button class="chip" data-filter="today">Today</button>
+        <button class="chip" data-filter="done">Done</button>
+        <button class="chip" data-filter="all">All</button>
+        <button id="clearDone" class="link-btn">Clear done</button>
+      </div>
+      <ul id="taskList" class="list"></ul>
+      <p id="taskEmpty" class="empty">Nothing here. Add a task above.</p>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="panel">
+      <div class="cal-head">
+        <button id="prevMonth" class="icon-btn" title="Previous month">‹</button>
+        <button id="monthLabel" class="month-label" title="Back to today"></button>
+        <button id="nextMonth" class="icon-btn" title="Next month">›</button>
+      </div>
+      <div class="cal-grid" id="calWeekdays"></div>
+      <div class="cal-grid" id="calDays"></div>
+      <div class="day-detail">
+        <div id="dayLabel" class="day-label"></div>
+        <form id="eventForm" class="add-form">
+          <div class="add-row">
+            <input id="eventText" type="text" placeholder="Add an event…" maxlength="200" autocomplete="off">
+            <button type="submit" class="primary">+</button>
+          </div>
+          <div class="add-row options">
+            <input id="eventTime" type="time" title="Time (optional, all-day if empty)">
+            <select id="eventRemind" class="remind-select" title="Reminder"></select>
+          </div>
+        </form>
+        <ul id="dayList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes" class="panel">
+      <div class="notes-layout">
+        <div class="notes-side">
+          <button id="newNote" class="primary wide">+ New note</button>
+          <input id="noteSearch" type="search" placeholder="Search…">
+          <ul id="noteList" class="note-list"></ul>
+        </div>
+        <div class="notes-editor">
+          <input id="noteTitle" type="text" placeholder="Title" maxlength="120">
+          <textarea id="noteBody" placeholder="Start writing…"></textarea>
+          <div class="note-foot">
+            <span id="noteStatus" class="muted"></span>
+            <button id="deleteNote" class="link-btn danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

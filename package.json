@@ -1,0 +1,23 @@
+{
+  "name": "desk-widget",
+  "productName": "Desk Widget",
+  "version": "0.2.0",
+  "description": "Tasks, Calendar and Notes widget for the Windows 11 desktop, with a system tray icon.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "local.deskwidget.app",
+    "productName": "Desk Widget",
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "win": { "icon": "assets/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
